@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrendBuy - Product Details</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="script.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header class="header">
+        <div class="logo"><a href="index.html" style="text-decoration:none; color:#fff;">TrendBuy</a></div>
+        <nav class="nav">
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Kids</a>
+            <a href="#">Home & Living</a>
+            <a href="#">Beauty</a>
+        </nav>
+        <div class="search-bar">
+            <input type="text" placeholder="Search for products, brands and more" />
+        </div>
+        <div class="icons">
+            <span>👤</span>
+            <span>❤️</span>
+            <span>🛒</span>
+        </div>
+    </header>
+    <section class="product-detail" id="product-detail">
+    </section>
+
+<script>
+    
+    const productsData = {
+        1: {
+            name: "Mint Green Dress",
+            price: "₹1,499",
+            oldPrice: "₹2,199",
+            img: "https://tse3.mm.bing.net/th/id/OIP.Z6PRNtvqTx6uuZ5ITdeHZAHaHl?pid=Api&P=0&h=180",
+            desc: "This mint green dress is perfect for casual outings and semi-formal events. Made from soft cotton blend fabric for all-day comfort, styled with a flattering fit & flare silhouette.",
+            sizes: ["S", "M", "L", "XL"]
+        },
+        2: {
+            name: "Pastel Peach Top",
+            price: "₹899",
+            oldPrice: "₹1,299",
+            img: "https://tse1.mm.bing.net/th/id/OIP.FHdgqUyljjLXx4ywBOfiXAHaJ4?pid=Api&P=0&h=180",
+            desc: "Soft pastel peach top with a relaxed fit, great for everyday wear and pairing with jeans or skirts.",
+            sizes: ["S", "M", "L", "XL"]
+        },
+        3: {
+            name: "Lavender Hoodie",
+            price: "₹1,199",
+            oldPrice: "₹1,799",
+            img: "https://images-na.ssl-images-amazon.com/images/I/61DVhz2OT0L._UX679_.jpg",
+            desc: "Cozy lavender hoodie made from warm fabric, ideal for chilly days and casual outings.",
+            sizes: ["S", "M", "L", "XL"]
+        },
+        4: {
+            name: "Sky Blue Skirt",
+            price: "₹999",
+            oldPrice: "₹1,499",
+            img: "https://tse3.mm.bing.net/th/id/OIP.1fiaF3UIGnZusxw_aCAx7QHaKz?pid=Api&P=0&h=180",
+            desc: "Elegant sky blue skirt that flows beautifully, perfect for spring and summer events.",
+            sizes: ["S", "M", "L", "XL"]
+        },
+        5: {
+            name: "Pastel Pink Kurta",
+            price: "₹1,299",
+            oldPrice: "₹1,999",
+            img: "https://i.pinimg.com/originals/ff/1e/f7/ff1ef75282bb1112388a64e3278ab75f.jpg",
+            desc: "Classic pastel pink kurta with delicate embroidery, suitable for casual and festive occasions.",
+            sizes: ["S", "M", "L", "XL"]
+        },
+        6: {
+            name: "Mint Sneakers",
+            price: "₹2,299",
+            oldPrice: "₹3,499",
+            img: "https://tse1.mm.bing.net/th/id/OIP.e0JXQzR5XQMjG-n3DF_IYgHaHa?pid=Api&P=0&h=180",
+            desc: "Trendy mint green sneakers with cushioned soles for all-day comfort.",
+            sizes: ["6", "7", "8", "9", "10"]
+        },
+        7: {
+            name: "Soft Lavender Scarf",
+            price: "₹699",
+            oldPrice: "₹999",
+            img: "https://tse3.mm.bing.net/th/id/OIP.YzGvBkSqzrv7NST4rDAUgwHaJ4?pid=Api&P=0&h=180",
+            desc: "Lightweight lavender scarf made from soft fabric, perfect for all seasons.",
+            sizes: ["One Size"]
+        },
+        8: {
+            name: "Pastel Yellow Sandals",
+            price: "₹1,099",
+            oldPrice: "₹1,599",
+            img: "https://i.pinimg.com/736x/6c/59/ec/6c59ece1fb6760e436bb9a68d1451540.jpg",
+            desc: "Comfortable pastel yellow sandals ideal for casual outings.",
+            sizes: ["6", "7", "8", "9", "10"]
+        },
+        9: {
+            name: "Baby Blue Denim Jacket",
+            price: "₹1,799",
+            oldPrice: "₹2,399",
+            img: "https://tse1.mm.bing.net/th/id/OIP.TuZ7yg1AMOv-ncGhTxom9wHaLH?pid=Api&P=0&h=180",
+            desc: "Stylish baby blue denim jacket with a soft lining.",
+            sizes: ["S", "M", "L", "XL"]
+        },
+        10: {
+            name: "Peach Cotton Shorts",
+            price: "₹899",
+            oldPrice: "₹1,299",
+            img: "https://tse3.mm.bing.net/th/id/OIP.vG-ELwBzgXEbVek2PnWs1QHaHa?pid=Api&P=0&h=180",
+            desc: "Comfortable peach colored cotton shorts for summer.",
+            sizes: ["S", "M", "L", "XL"]
+        }
+    };
+
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id') || '1'; // default to product 1 if none
+
+    const product = productsData[productId];
+    const productDetailSection = document.getElementById('product-detail');
+
+    if (product) {
+        const sizesButtonsHtml = product.sizes.map(size => `<button>${size}</button>`).join('');
+        productDetailSection.innerHTML = `
+            <div class="product-images">
+                <img src="${product.img || 'https://via.placeholder.com/300x300?text=No+Image'}" alt="${product.name}" />
+            </div>
+            <div class="product-info">
+                <h1>${product.name}</h1>
+                <p class="price">${product.price} <span class="old-price">${product.oldPrice}</span></p>
+                <p class="desc">${product.desc}</p>
+                <div class="sizes">
+                    <h3>Select Size</h3>
+                    ${sizesButtonsHtml}
+                </div>
+                <div class="actions">
+                    <button class="btn-add">Add to Cart</button>
+                    <button class="btn-wishlist">♡ Wishlist</button>
+                </div>
+            </div>
+        `;
+    } else {
+        productDetailSection.innerHTML = `<p>Product not found.</p>`;
+    }
+</script>
+
+</body>
+</html>
